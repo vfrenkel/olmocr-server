@@ -1,6 +1,6 @@
 # olmocr-server
 
-Photograph handwritten notes on an iPhone and get them transcribed by olmOCR-2 on a Windows PC, over Tailscale only.
+This is my complete personal setup to photograph handwritten notes on an iPhone on the go and get them transcribed by olmOCR-2 on a Windows PC, over Tailscale.
 The server listens on the PC's Tailscale address, port 65030. Photos (JPEG, PNG, HEIC) and their text are saved to `C:\DATA\OCR\<date>\<time>.<ext>/.md`.
 OCR runs with the official [`olmocr`](https://github.com/allenai/olmocr) pipeline on vLLM inside WSL2 Ubuntu.
 
