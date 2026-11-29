@@ -81,7 +81,7 @@ Tested with Windows 11, WSL 2.7.3, Ubuntu 26.04, NVIDIA driver 616.56, RTX 4090 
 
 ## Notes and troubleshooting
 
-- **Other GPU apps:** vLLM claims most of the VRAM. If it fails to start, close other GPU-heavy apps (e.g. ComfyUI) or lower memory use by adding `--gpu-memory-utilization 0.8` in `wsl/vllm.sh`. Log: `/tmp/olmocr-vllm.log` in WSL.
+- **GPU memory:** `wsl/vllm.sh` uses `--gpu-memory-utilization 0.75` (18 GB of a 24 GB card). vLLM's default of 0.9, plus what Windows uses, overcommits VRAM; the driver then spills to system RAM without an error and decoding gets about 5x slower. Pick a value so that vLLM plus the VRAM in use before it starts stays under the card's total. If vLLM fails to start, close other GPU-heavy apps (e.g. ComfyUI). Log: `/tmp/olmocr-vllm.log` in WSL.
 - **"Tailscale is not running":** start Tailscale. The server binds to the Tailscale IP, so it can't start without it.
 - **Image handling:** `wsl/ocr.sh` converts HEIC and multi-frame images to a single-frame JPEG first. olmocr only accepts PNG/JPEG, and its `img2pdf` step turns every frame of an iPhone MPO JPEG (photo + HDR gain map) into its own page, which would transcribe the photo twice.
 - **Why 127.0.0.2:** mirrored networking routes 127.0.0.1 TCP through Windows, which drops the connections. That is also why the pipeline's built-in vLLM launch (hardcoded `localhost`) hangs, so the scripts start vLLM themselves and pass `--server`.
